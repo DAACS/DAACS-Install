@@ -716,4 +716,36 @@
   "created_date": {
     "$date": "2025-09-24T16:42:56.000Z"
   }
+},{
+  "_id": "can_interact_with_business_role",
+  "permission": "can_interact_with_business_role",
+  "description": "This allows you to see and edit business role",
+  "title": "Can do business role stuff",
+  "created_date": {
+    "$date": "2025-09-24T16:42:56.000Z"
+  }
+},{
+  "_id": "can_view_classroom_student_profile",
+  "permission": "can_view_classroom_student_profile",
+  "description": "This allows you to see classroom student profile",
+  "title": "Can  see classroom student profile",
+  "created_date": {
+    "$date": "2025-09-24T16:42:56.000Z"
+  }
+},{
+  "_id": "can_update_assessments_global_option",
+  "permission": "can_update_assessments_global_option",
+  "description": "This allows you to update assessment global option.",
+  "title": "Can allows you to update assessment global option.",
+  "created_date": {
+    "$date": "2025-09-24T16:42:56.000Z"
+  }
+},{
+  "_id": "can_update_assessments_deep_link_option",
+  "permission": "can_update_assessments_deep_link_option",
+  "description": "This allows you to update assessment deep link option.",
+  "title": "Can allows you to update assessment deep link option.",
+  "created_date": {
+    "$date": "2025-09-24T16:42:56.000Z"
+  }
 }]

@@ -330,6 +330,7 @@ else
 
 
             "export-mongo-data") 
+                #  cmd= `mongorestore --uri="mongodb://admin:password@192.168.29.235:27065/restoredyogurt?directConnection=true&authSource=admin" --ssl --sslCAFile=/home/moo/yogurt/DAACS-Server-Folders/mongo-keys/mongodb.crt --sslPEMKeyFile=/home/moo/yogurt/DAACS-Server-Folders/mongo-keys/mongodb.pem --tlsInsecure /home/moo/hvcc-dump/dump/tipslongtubes `;
 
             ;;
 
