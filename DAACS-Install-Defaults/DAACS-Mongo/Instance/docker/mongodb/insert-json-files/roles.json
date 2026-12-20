@@ -157,44 +157,11 @@
     "can_create_role",
     "can_delete_role"
   ],
-  "users": [
-    "28e0e613-3e2d-43b7-bc4e-1488a6971c16"
-  ],
+  "users": [ ],
   "slug": "role-manager",
   "title": "Role Manager",
   "__v": 6,
-  "history": [
-    {
-      "_id": "c4ff017a-a52f-46d1-86ce-7b43d37749d4",
-      "userId": "28e0e613-3e2d-43b7-bc4e-1488a6971c16",
-      "change_id": "868a976e-de82-405e-b8d3-b03c9d00e27d",
-      "type": "ADD",
-      "date_change": {
-        "$date": "2026-06-13T05:34:05.540Z"
-      },
-      "change": "User (rolemanager) added user (admin) to role"
-    },
-    {
-      "_id": "a8342987-cbe9-4990-b787-604509272eba",
-      "userId": "28e0e613-3e2d-43b7-bc4e-1488a6971c16",
-      "change_id": "28e0e613-3e2d-43b7-bc4e-1488a6971c16",
-      "type": "REMOVE",
-      "date_change": {
-        "$date": "2026-06-13T05:34:15.844Z"
-      },
-      "change": "User (rolemanager) removed user (rolemanager) from role"
-    },
-    {
-      "_id": "44c9bb9e-32a8-4e37-90fe-bef4b2b39675",
-      "userId": "28e0e613-3e2d-43b7-bc4e-1488a6971c16",
-      "change_id": "868a976e-de82-405e-b8d3-b03c9d00e27d",
-      "type": "REMOVE",
-      "date_change": {
-        "$date": "2026-06-13T05:36:18.030Z"
-      },
-      "change": "User (rolemanager) removed user (admin) from role"
-    }
-  ]
+  "history": [ ]
 },
 {
   "_id": "197f39bd-9ad9-4a46-b657-94ffd14c31a9",
@@ -205,9 +172,7 @@
     "can_search_for_my_classrooms",
     "can_search_for_my_assessments"
   ],
-  "users": [
-    "28e0e613-3e2d-43b7-bc4e-1488a6971c16"
-  ],
+  "users": [ ],
   "slug": "admin-my-search-dialog",
   "title": "Admin My Search Dialog",
   "__v": 0,

@@ -50,16 +50,17 @@ web_instance_helper(){
         create_web_instance_helper 
     ;;
 
-    "UWM") 
-        does_dir_exist=$(does_dir_exsist "$base_path_folder_destination/$install_folder_destination")
-        does_dir_env=$(does_dir_exsist "$install_root/new-env-setups/$install_folder_destination")
+    # Not working ???
+    # "UWM") 
+    #     does_dir_exist=$(does_dir_exsist "$base_path_folder_destination/$install_folder_destination")
+    #     does_dir_env=$(does_dir_exsist "$install_root/new-env-setups/$install_folder_destination")
 
-        if [[ $does_dir_exist == true && $does_dir_env == true ]]; then
-            update_web_instance_helper
-        else
-            echo "Is dir missing: $does_dir_exist or Is env missing: $does_dir_env"
-        fi
-    ;;
+    #     if [[ $does_dir_exist == true && $does_dir_env == true ]]; then
+    #         update_web_instance_helper
+    #     else
+    #         echo "Is dir missing: $does_dir_exist or Is env missing: $does_dir_env"
+    #     fi
+    # ;;
 
     "NW") 
         create_webserver_instance_helper 
