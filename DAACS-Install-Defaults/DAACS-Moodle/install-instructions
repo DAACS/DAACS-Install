@@ -1,0 +1,33 @@
+moodle setup
+
+
+run daacs install
+CREATE DATABASE IF NOT EXISTS `moodle` ; CREATE USER 'moodle'@'%' IDENTIFIED BY 'm@0dl3ing'; GRANT ALL ON moodle.* TO 'moodle'@'%' ;
+
+
+
+https://moodle.victor.com/admin/settings.php?section=manageauths
+LTI - enable
+
+https://moodle.victor.com/admin/settings.php?section=manageenrols
+Publish as LTI tool - enable
+
+https://moodle.victor.com/admin/settings.php?section=httpsecurity
+Allow frame embedding - check
+
+https://docs.moodle.org/503/en/Publish_as_LTI_tool
+
+
+https://docs.moodle.org/503/en/Configuring_the_Router
+
+
+
+https://www.google.com/search?q=moodle+LIT&rlz=1C5OZZY_enUS1152US1152&oq=moodle+LIT&gs_lcrp=EgZjaHJvbWUyBggAEEUYOTIICAEQABgWGB4yCAgCEAAYFhgeMggIAxAAGBYYHjIICAQQABgWGB4yCAgFEAAYFhgeMggIBhAAGBYYHjIICAcQABgWGB4yCAgIEAAYFhgeMggICRAAGBYYHtIBCDIzODJqMGo3qAIAsAIA&sourceid=chrome&source=chrome.ob&ie=UTF-8
+
+
+mysql help
+VIRTUAL_HOST=moodle.victor.com MYSQL_ROOT_PASSWORD=mysecretpw MYSQL_DATABASE=moodle MYSQL_USER=moodle MYSQL_PASSWORD="m@0dl3ing" MYSQL_PORT=3307 docker compose -f Docker-Moodle.dev.yml  up -d
+
+ mysql -h 127.0.0.1 -P 3307 -u root -pmysecretpw
+docker cp 735d2a113761:/var/lib/mysql/ca.pem ./certs && docker cp 735d2a113761:/var/lib/mysql/server-cert.pem ./certs && docker cp 735d2a113761:/var/lib/mysql/server-key.pem ./certs
+
