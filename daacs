@@ -246,6 +246,11 @@ daacs -f resetloadtestdb -a mongoloadtest2 -b loadtest7 -c localhost -h 3000 -k 
 daacs -f resetloadtestdb -a mongoloadtest2 -b loadtest8 -c localhost -h 3000 -k 27098 -z 15
 daacs -f resetloadtestdb -a mongoloadtest2 -b loadtest9 -c localhost -h 3000 -k 27098 -z 15
 daacs -f resetloadtestdb -a mongoloadtest2 -b loadtest10 -c localhost -h 3000 -k 27098 -z 15
+
+
+Restore DB
+mongorestore --uri "mongodb://username:password@1.1.1.1:27027/databasename" ./dump/folder
+
 '
 
 

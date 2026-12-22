@@ -8,10 +8,11 @@ source "$current_dir/instance_helpers/qserver.sh"
 source "$current_dir/instance_helpers/nginx.sh"
 source "$current_dir/instance_helpers/backup.sh"
 source "$current_dir/instance_helpers/redis.sh"
-# source "$current_dir/instance_helpers/memcache.sh"
 source "$current_dir/instance_helpers/basic.sh"
 source "$current_dir/instance_helpers/sso.sh"
 source "$current_dir/instance_helpers/ldap.sh"
+source "$current_dir/instance_helpers/moodle.sh"
+source "$current_dir/instance_helpers/mysql.sh"
 
 : '
 1 - Pick instance type to create
@@ -25,7 +26,8 @@ source "$current_dir/instance_helpers/ldap.sh"
     7: DAACS-Webserver
     8: DAACS-Shibboleth
     9: DAACS-OpenLDAP
-    10: DAACS-Memcached
+    10: DAACS-Moodle
+    11: DAACS-Mysql
 
 2 - Type envirmoment type to create
 3 - Enter base path for install of DAACS
@@ -43,8 +45,8 @@ Pick instance type to create
     7 - Create MongoDB 
     8 - Create Shibboleth IDP
     9 - Create OpenLDAP
-    10 - DAACS-Memcached
-
+    10 - DAACS-Moodle
+    11 - DAACS-Mysql
 Select instance type to create: " instance_type
 environment_type=$(ask_read_question_or_try_again "Environment type (dev, qa, prod, etc, etc): " true)
 install_env_path=$(ask_read_question_or_try_again "Enter base path for install of DAACS env files (Leave blank to use default path): " false)
@@ -117,10 +119,13 @@ case "$instance_type" in
 
 ;;
 
-
 "10") 
 
-    memcached_instance_helper "$instance_type" "$install_env_path" "$environment_type" "$install_root"
+    moodle_instance_helper "$instance_type" "$install_env_path" "$environment_type" "$install_root"
+;;
+"11") 
+
+    mysql_instance_helper "$instance_type" "$install_env_path" "$environment_type" "$install_root"
 ;;
 *)
     echo "Invalid option"

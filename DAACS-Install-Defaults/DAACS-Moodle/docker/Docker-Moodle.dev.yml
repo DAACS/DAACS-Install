@@ -1,17 +1,4 @@
 services:
-  moodeldb:
-    image: mysql
-    restart: unless-stopped
-    ports: 
-      - $MYSQL_PORT:3306
-    # volumes:
-      # - ./certs:/var/lib/mysql:ro
-    environment:
-      MYSQL_ROOT_PASSWORD: "$MYSQL_ROOT_PASSWORD"
-      MYSQL_DATABASE: "$MYSQL_DATABASE"
-      MYSQL_USER: "$MYSQL_USER"
-      MYSQL_PASSWORD: "$MYSQL_PASSWORD"
-
   daacsmoodle:
     image: moodlehq/moodle-php-apache:8.3
     environment:
@@ -20,6 +7,8 @@ services:
       MYSQL_DATABASE: "$MYSQL_DATABASE"
       MYSQL_USER: "$MYSQL_USER"
       MYSQL_PASSWORD: "$MYSQL_PASSWORD"
+      MYSQL_CONTAINER: "$MYSQL_CONTAINER_NAME"
+      MYSQL_PORT: "$MYSQL_PORT"
       APACHE_DOCUMENT_ROOT: /var/www/html/public
     expose:
       - 80

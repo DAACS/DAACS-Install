@@ -40,11 +40,19 @@ $CFG = new stdClass();
 
 $CFG->dbtype    = 'mysqli';                  // 'pgsql', 'mariadb', 'mysqli', 'auroramysql', or 'sqlsrv'
 $CFG->dblibrary = 'native';                 // 'native' only at the moment
-$CFG->dbhost    = '8bd54afc56e6';              // eg 'localhost' or 'db.isp.com' or IP
-$CFG->dbname    = 'moodle';                 // database name, eg moodle
-$CFG->dbuser    = 'moodle';               // your database username
-$CFG->dbpass    = 'm@0dl3ing';               // your database password
+$CFG->dbhost    =  getenv("MYSQL_CONTAINER_NAME");              // eg 'localhost' or 'db.isp.com' or IP
+$CFG->dbname    =  getenv("MYSQL_DATABASE");              // database name, eg moodle
+$CFG->dbuser    =  getenv("MYSQL_USER");             // your database username
+$CFG->dbpass    =  getenv("MYSQL_PASSWORD");          // your database password
 $CFG->prefix    = 'mdl_';                   // prefix to use for all table names
+
+// $CFG->dbtype    = 'mysqli';                  // 'pgsql', 'mariadb', 'mysqli', 'auroramysql', or 'sqlsrv'
+// $CFG->dblibrary = 'native';                 // 'native' only at the moment
+// $CFG->dbhost    = '8bd54afc56e6';              // eg 'localhost' or 'db.isp.com' or IP
+// $CFG->dbname    = 'moodle';                 // database name, eg moodle
+// $CFG->dbuser    = 'moodle';               // your database username
+// $CFG->dbpass    = 'm@0dl3ing';               // your database password
+// $CFG->prefix    = 'mdl_';                   // prefix to use for all table names
 $CFG->dboptions = [
     'dbpersist' => false,                   // Should persistent database connections be
                                             //   used? Set to 'false' for the most stable
