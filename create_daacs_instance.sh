@@ -120,7 +120,6 @@ case "$instance_type" in
 ;;
 
 "10") 
-
     moodle_instance_helper "$instance_type" "$install_env_path" "$environment_type" "$install_root"
 ;;
 "11") 

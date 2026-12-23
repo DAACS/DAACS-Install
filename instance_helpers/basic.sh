@@ -80,14 +80,17 @@ get_instance_type_definition(){
         "8") 
             echo "DAACS-Shibboleth-idp"
         ;;
+        "8-2") 
+            echo "DAACS-Shibboleth-idp/shibreset"
+        ;;
         "9") 
             echo "DAACS-OpenLDAP"
         ;;
         "10") 
-            echo "DAACS-Shibboleth-idp/shibreset"
+            echo "DAACS-Moodle"
         ;;
         "11") 
-            echo "DAACS-Memcached"
+            echo "DAACS-MySQL"
         ;;
         *)
             echo "Invalid instance option"

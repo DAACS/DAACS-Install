@@ -134,9 +134,9 @@ do_ldap_reset_service(){
     base_shib="${1}"
     root_dest="$install_root/new-env-setups"
     shibboleth_reset_service_name=$(ask_for_docker_service_and_check "Enter name for shibboleth reset service : " )
-    resetshib_instance_type_defintion=$(get_instance_type_definition "10")    
+    resetshib_instance_type_defintion=$(get_instance_type_definition "8-2")    
 
-    env_to_create_for_reset_server=$(get_env_files_for_editing "10" $install_env_path $environment_type)
+    env_to_create_for_reset_server=$(get_env_files_for_editing "8-2" $install_env_path $environment_type)
     run_fillout_program_new "$env_to_create_for_reset_server" "$instance_home_folder/$SHIB_FOLDER_SERVICE_NAME" "$environment_type_defintion"
 
     docker_shib_reset_file=""
