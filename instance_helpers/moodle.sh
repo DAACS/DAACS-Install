@@ -73,18 +73,23 @@ create_new_moodle_instance() {
 
 
     instance_home_folder="$root_dest/$install_folder_destination"
-    run_fillout_program_new "$env_to_create" "$instance_home_folder" "$environment_type_defintion"
+    # run_fillout_program_new "$env_to_create" "$instance_home_folder" "$environment_type_defintion"
 
-    docker_file="Docker-Moodle.dev.yml"
-
+    docker_file=$(get_moodle_docker_filename "$environment_type_defintion")
 
     moodle_docker_file_to=$(write_service_subsititions_to_docker_file "$instance_type_defintion" "$install_folder_destination" "$install_env_path" "$environment_type_defintion" "s/#moodle_service_name/$moodle_service_name/g ;" $docker_file)
 
     env_moodle_file="${absolute_dir}moodle"
 
     virtual_host=$(get_environment_value_from_file_by_env_name "${env_moodle_file}" "VIRTUAL_HOST")
+    letsencrypt_host=""
     actual_PWD="MOODLE_DIRECTORY=$base_path_folder_destination/$install_folder_destination"
-    
+    if [ $environment_type_defintion = "env-prod" ]; then
+        # letsencrypt_host_value=$(get_env_value $virtual_host)
+        # letsencrypt_host="LETSENCRYPT_HOST=$letsencrypt_host_value"
+        letsencrypt_host=$(get_environment_value_from_file_by_env_name "${env_moodle_file}" "LETSENCRYPT_HOST")
+
+    fi
     
     absolute_env_dir="$root_dest/$mysql_service_name/$environment_type_defintion/$environment_type_defintion-"
     absolute_database_dir="$root_dest/$mysql_service_name/databases/$mysql_database_name/"
@@ -100,11 +105,14 @@ create_new_moodle_instance() {
         # download_file "$install_root/DAACS-Install-Defaults/DAACS-Moodle/docker/moodle-installs/moodle-$MOODLE_VERSION.zip.sha256" "https://download.moodle.org/download.php/direct/stable503/moodle-$MOODLE_VERSION.zip.sha256" 
         download_file "$install_root/DAACS-Install-Defaults/$instance_type_defintion/docker/moodle-installs/moodle-$MOODLE_VERSION.zip" "https://download.moodle.org/download.php/direct/stable503/moodle-$MOODLE_VERSION.zip" 
 
-        $(cd $install_root/DAACS-Install-Defaults/$instance_type_defintion/docker/moodle-installs/ && unzip moodle-$MOODLE_VERSION.zip -d $base_path_folder_destination/$install_folder_destination )
-
     fi 
 
-    env_string="${env_dir_mysql} ${virtual_host} ${actual_PWD} ${env_dir_db}"
+    unzip_=$(cd $install_root/DAACS-Install-Defaults/$instance_type_defintion/docker/moodle-installs/ && unzip moodle-$MOODLE_VERSION.zip -d $base_path_folder_destination/$install_folder_destination )
+    
+    create_directory_if_it_does_exsist "$base_path_folder_destination/$install_folder_destination/moodledata"
+    update_permissions=$(chown root:root "$base_path_folder_destination/$install_folder_destination/moodledata" && chmod 777 "$base_path_folder_destination/$install_folder_destination/moodledata")
+
+    env_string="${env_dir_mysql} ${virtual_host} ${letsencrypt_host} ${actual_PWD} ${env_dir_db}"
     run_docker_with_envs "$moodle_docker_file_to" "$env_string"
 
 
@@ -139,6 +147,25 @@ get_mysql_database(){
 }
 
     # MOODLE_SERVER_BUILD_FILE_NAME=$(get_moodel_build_file $environment_type)
+
+get_moodle_docker_filename(){
+    return_file=""
+    case "$environment_type_defintion" in
+    "env-dev") 
+        return_file="Docker-Moodle.dev.yml"
+    ;;
+    "env-prod") 
+        return_file="Docker-Moodle.prod.yml"
+    ;;
+    *)
+        echo "Invalid instance option"
+        exit -1
+    ;;
+    esac
+    echo "$return_file"
+}
+
+
 
 get_moodel_image_name(){
 

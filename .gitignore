@@ -6,3 +6,4 @@ DAACS-Install-Defaults/DAACS-Scripts/load-test/scripts/*.log
 DAACS-Install-Defaults/DAACS-Scripts/load-test/scripts/k6.json
 DAACS-Install-Defaults/DAACS-Scripts/load-test/scripts/html-report.html
 DAACS-Install-Defaults/DAACS-Scripts/load-test/node_modules
+DAACS-Install-Defaults/DAACS-Moodle/docker/moodle-installs

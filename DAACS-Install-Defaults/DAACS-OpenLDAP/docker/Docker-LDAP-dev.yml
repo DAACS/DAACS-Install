@@ -1,5 +1,6 @@
 services:
   #ldap_service_name:
+    restart: unless-stopped
     image: osixia/openldap:2.6.10-alpha
     container_name: ${LDAP_CONTAINER_NAME}
     env_file: 

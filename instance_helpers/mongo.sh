@@ -526,13 +526,13 @@ add_mongo_database_to_instance(){
     mongo_admin_password=$(get_env_value $(get_environment_value_from_file_by_env_name "${env_webserver_mongo_file}" "MONGO_INITDB_ROOT_PASSWORD"))
     
     mongo_tls=""
-    if [ -n $should_mongo_ssl ]; then
+    if [ $should_mongo_ssl = "true" ]; then
         mongo_tls=" --tls --tlsCertificateKeyFile /home/mongodb.pem --tlsCAFile /home/mongodb.crt --tlsAllowInvalidHostnames"
     fi 
 
 
     #create /dbs/$mongo_folder_filename
-    command="docker exec -it ${mongo_service} sh -c \"export MONGODB_DATABASE_NAME=${MONGODB_DATABASE_NAME} MONGO_USERNAME=${MONGO_USERNAME} MONGO_PASSWORD=${MONGO_PASSWORD} API_CLIENT_ID=${API_CLIENT_ID} WEB_SERVER_COMMUNICATION_PASSWORD=${WEB_SERVER_COMMUNICATION_PASSWORD} WEB_SERVER_COMMUNICATION_USERNAME=${WEB_SERVER_COMMUNICATION_USERNAME} WEB_SERVER_COMMUNICATION_EMAIL=${WEB_SERVER_COMMUNICATION_EMAIL} WEB_SERVER_ADMIN_PASSWORD=${WEB_SERVER_ADMIN_PASSWORD} WEB_SERVER_ADMIN_USERNAME=${WEB_SERVER_ADMIN_USERNAME} WEB_SERVER_ADMIN_EMAIL=${WEB_SERVER_ADMIN_EMAIL} && mongosh ${mongo_tls}  --quiet --authenticationDatabase admin -u \\\"${mongo_admin_username}\\\" -p \\\"${mongo_admin_password}\\\" < /docker-entrypoint-initdb.d/mongo-init.js \" > /dev/null"
+    command="docker exec -it ${mongo_service} sh -c \"export MONGODB_DATABASE_NAME=${MONGODB_DATABASE_NAME} MONGO_USERNAME=${MONGO_USERNAME} MONGO_PASSWORD=${MONGO_PASSWORD} API_CLIENT_ID=${API_CLIENT_ID} WEB_SERVER_COMMUNICATION_PASSWORD=${WEB_SERVER_COMMUNICATION_PASSWORD} WEB_SERVER_COMMUNICATION_USERNAME=${WEB_SERVER_COMMUNICATION_USERNAME} WEB_SERVER_COMMUNICATION_EMAIL=${WEB_SERVER_COMMUNICATION_EMAIL} WEB_SERVER_ADMIN_PASSWORD=${WEB_SERVER_ADMIN_PASSWORD} WEB_SERVER_ADMIN_USERNAME=${WEB_SERVER_ADMIN_USERNAME} WEB_SERVER_ADMIN_EMAIL=${WEB_SERVER_ADMIN_EMAIL} && mongosh ${mongo_tls}  --quiet --authenticationDatabase admin -u \\\"${mongo_admin_username}\\\" -p \\\"${mongo_admin_password}\\\" < /docker-entrypoint-initdb.d/mongo-init.js \""
 
     eval "$command"
 

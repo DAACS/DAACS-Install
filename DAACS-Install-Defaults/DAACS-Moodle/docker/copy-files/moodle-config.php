@@ -181,7 +181,7 @@ $CFG->dboptions = [
 // If you need both intranet and Internet access please read
 // http://docs.moodle.org/en/masquerading
 
-$CFG->wwwroot   = 'https://moodle.victor.com';
+$CFG->wwwroot   = 'https://' . getenv("VIRTUAL_HOST");
 $CFG->sslproxy = true;
 //=========================================================================
 // 3. DATA FILES LOCATION

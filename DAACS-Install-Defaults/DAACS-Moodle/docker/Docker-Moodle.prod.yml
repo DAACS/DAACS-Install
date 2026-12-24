@@ -1,0 +1,26 @@
+services:
+  #moodle_service_name:
+    image: moodlehq/moodle-php-apache:8.3
+    env_file: 
+      - ${ENV_MYSQL_DB}mysql-db
+      - ${ENV_MYSQL_DIR}mysql
+    environment:
+      MOODLE_DOCKER_WEB_HOST: "$VIRTUAL_HOST"
+      VIRTUAL_HOST: "$VIRTUAL_HOST"
+      LETSENCRYPT_HOST: "$LETSENCRYPT_HOST"
+      APACHE_DOCUMENT_ROOT: /var/www/html/public
+    expose:
+      - 80
+      - 443
+    restart: unless-stopped
+    volumes:
+      - $MOODLE_DIRECTORY/moodle:/var/www/html
+    networks:
+      - nginx-proxy
+      - myNetwork
+
+networks:
+  nginx-proxy:
+    external: true
+  myNetwork:
+    external: true
