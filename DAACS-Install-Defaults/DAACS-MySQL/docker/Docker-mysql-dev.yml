@@ -15,3 +15,7 @@ services:
     container_name: "$MYSQL_CONTAINER_NAME"  
     networks:
       - myNetwork
+
+networks:
+  myNetwork:
+    external: true
