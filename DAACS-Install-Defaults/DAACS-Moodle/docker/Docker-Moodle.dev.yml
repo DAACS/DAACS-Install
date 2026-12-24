@@ -1,14 +1,12 @@
 services:
-  daacsmoodle:
+  #moodle_service_name:
     image: moodlehq/moodle-php-apache:8.3
+    env_file: 
+      - ${ENV_MYSQL_DB}mysql-db
+      - ${ENV_MYSQL_DIR}mysql
     environment:
       MOODLE_DOCKER_WEB_HOST: "$VIRTUAL_HOST"
       VIRTUAL_HOST: "$VIRTUAL_HOST"
-      MYSQL_DATABASE: "$MYSQL_DATABASE"
-      MYSQL_USER: "$MYSQL_USER"
-      MYSQL_PASSWORD: "$MYSQL_PASSWORD"
-      MYSQL_CONTAINER: "$MYSQL_CONTAINER_NAME"
-      MYSQL_PORT: "$MYSQL_PORT"
       APACHE_DOCUMENT_ROOT: /var/www/html/public
     expose:
       - 80
@@ -17,7 +15,7 @@ services:
     networks:
       - myNetwork
     volumes:
-      - $PWD/moodle:/var/www/html
+      - $MOODLE_DIRECTORY/moodle:/var/www/html
 
 networks:
   myNetwork:

@@ -1,4 +1,4 @@
 FROM moodlehq/moodle-php-apache:8.3 AS base
-COPY ./copy-files/moodle-config.php /var/www/html/
+COPY ./../copy-files/moodle-config.php /var/www/html/config.php
 CMD ["apache2-foreground"]
 ENTRYPOINT ["moodle-docker-php-entrypoint"]

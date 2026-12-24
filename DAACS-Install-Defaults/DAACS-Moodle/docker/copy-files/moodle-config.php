@@ -41,8 +41,8 @@ $CFG = new stdClass();
 $CFG->dbtype    = 'mysqli';                  // 'pgsql', 'mariadb', 'mysqli', 'auroramysql', or 'sqlsrv'
 $CFG->dblibrary = 'native';                 // 'native' only at the moment
 $CFG->dbhost    =  getenv("MYSQL_CONTAINER_NAME");              // eg 'localhost' or 'db.isp.com' or IP
-$CFG->dbname    =  getenv("MYSQL_DATABASE");              // database name, eg moodle
-$CFG->dbuser    =  getenv("MYSQL_USER");             // your database username
+$CFG->dbname    =  getenv("MYSQL_DATABASE_NAME");              // database name, eg moodle
+$CFG->dbuser    =  getenv("MYSQL_USERNAME");             // your database username
 $CFG->dbpass    =  getenv("MYSQL_PASSWORD");          // your database password
 $CFG->prefix    = 'mdl_';                   // prefix to use for all table names
 

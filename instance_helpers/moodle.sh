@@ -10,6 +10,7 @@ Comments
 
 
 Q_SERVER_NETWORK_NAME="myNetwork"
+MOODLE_VERSION="5.3.2"
 
 moodle_instance_helper(){
 
@@ -25,7 +26,7 @@ moodle_instance_helper(){
     base_path_folder_destination=$(ask_read_question_or_try_again "Enter absolute path destination for install of DAACS: " true)
     install_folder_destination=$(ask_read_question_or_try_again "Enter folder destination for install of DAACS: " true)
     # web_server_path=$(ask_read_question_or_try_again "Enter folder name for install of DAACS web server (Relative to install path): " false)
-    new_or_update=$(ask_read_question_or_try_again "(NW)New Moodle or (UW) Update Moodle: " true)
+    new_or_update=$(ask_read_question_or_try_again "(NM)New Moodle or (UM) Update Moodle: " true)
   
 
     case "$new_or_update" in
@@ -42,14 +43,14 @@ moodle_instance_helper(){
 
 create_new_moodle_instance() {
 
-# cd  /home/moo/DAACS-Install/DAACS-Install-Defaults/DAACS-Moodle/docker && docker build -t daacs-moodle -f /home/moo/DAACS-Install/DAACS-Install-Defaults/DAACS-Moodle/docker/Docker-moodle .
+# cd  /home/moo/DAACS-Install/DAACS-Install-Defaults/DAACS-Moodle/docker && docker build -t daacs-moodle -f /home/moo/DAACS-Install/DAACS-Install-Defaults/DAACS-Moodle/docker/build-files/Docker-moodle-dev .
 
 
-    MOODLE_SERVER_IMAGE_NAME=$(get_moodel_image_name $environment_type)
-    MOODLE_SERVER_BUILD_FILE_NAME=$(get_moodel_build_file $environment_type)
-    moodle_files_to="$install_env_path/${instance_type_defintion}/docker/${MOODLE_SERVER_BUILD_FILE_NAME}"
+    # MOODLE_SERVER_IMAGE_NAME=$(get_moodel_image_name $environment_type)
+    # MOODLE_SERVER_BUILD_FILE_NAME=$(get_moodel_build_file $environment_type)
+    # moodle_files_to="$install_env_path/${instance_type_defintion}/docker/${MOODLE_SERVER_BUILD_FILE_NAME}"
 
-    create_image "$moodle_files_to" "$MOODLE_SERVER_IMAGE_NAME" "$install_env_path/${instance_type_defintion}/docker/" 
+    # create_image "$moodle_files_to" "$MOODLE_SERVER_IMAGE_NAME" "$install_env_path/${instance_type_defintion}/docker/" 
 
     printf "\nCREATING Moodle instance....\n"
  
@@ -58,14 +59,53 @@ create_new_moodle_instance() {
     instance_type_defintion=$(get_instance_type_definition "$instance_type")
     root_dest="$install_root/new-env-setups"
     absolute_dir="$root_dest/$install_folder_destination/$environment_type_defintion/$environment_type_defintion-"
-    mysql_service_name=$(ask_for_docker_service_and_check "Enter name for mysql service : " )
+    mysql_service_name=$(ask_read_question_or_try_again "Enter mysql service: " false)
+    mysql_database_name=$(ask_read_question_or_try_again "Enter mysql database: " false)
+    # mysql_service_name=$(ask_for_docker_service_and_check "Enter name for mysql service : " )
     moodle_service_name=$(ask_for_docker_service_and_check "Enter name for moodle service : " )
 
 
-    # https://download.moodle.org/download.php/direct/stable503/moodle-5.3.2.zip
-    # https://download.moodle.org/download.php/direct/stable503/moodle-5.3.2.zip.sha256
 
 
+    moodle_docker_directory="$root_dest/$install_folder_destination/docker/"
+    create_directory_if_it_does_exsist "$moodle_docker_directory"
+    create_directory_if_it_does_exsist "$base_path_folder_destination/$install_folder_destination"
+
+
+    instance_home_folder="$root_dest/$install_folder_destination"
+    run_fillout_program_new "$env_to_create" "$instance_home_folder" "$environment_type_defintion"
+
+    docker_file="Docker-Moodle.dev.yml"
+
+
+    moodle_docker_file_to=$(write_service_subsititions_to_docker_file "$instance_type_defintion" "$install_folder_destination" "$install_env_path" "$environment_type_defintion" "s/#moodle_service_name/$moodle_service_name/g ;" $docker_file)
+
+    env_moodle_file="${absolute_dir}moodle"
+
+    virtual_host=$(get_environment_value_from_file_by_env_name "${env_moodle_file}" "VIRTUAL_HOST")
+    actual_PWD="MOODLE_DIRECTORY=$base_path_folder_destination/$install_folder_destination"
+    
+    
+    absolute_env_dir="$root_dest/$mysql_service_name/$environment_type_defintion/$environment_type_defintion-"
+    absolute_database_dir="$root_dest/$mysql_service_name/databases/$mysql_database_name/"
+    
+    env_dir_db="ENV_MYSQL_DB=$absolute_database_dir"
+    env_dir_mysql="ENV_MYSQL_DIR=$absolute_env_dir"
+    # write_mongo_config_file "$absolute_dir" "$database_instance_type_defintion" "$mongo_folder" "$mongo_database_directory" "$install_folder_destination"
+
+    # #check checksum 256 code $install_root
+
+    data=$(does_file_exsist $current_dir/DAACS-Install-Defaults/$instance_type_defintion/docker/moodle-installs/moodle-$MOODLE_VERSION.zip)
+    if [ $data = false ]; then
+        # download_file "$install_root/DAACS-Install-Defaults/DAACS-Moodle/docker/moodle-installs/moodle-$MOODLE_VERSION.zip.sha256" "https://download.moodle.org/download.php/direct/stable503/moodle-$MOODLE_VERSION.zip.sha256" 
+        download_file "$install_root/DAACS-Install-Defaults/$instance_type_defintion/docker/moodle-installs/moodle-$MOODLE_VERSION.zip" "https://download.moodle.org/download.php/direct/stable503/moodle-$MOODLE_VERSION.zip" 
+
+        $(cd $install_root/DAACS-Install-Defaults/$instance_type_defintion/docker/moodle-installs/ && unzip moodle-$MOODLE_VERSION.zip -d $base_path_folder_destination/$install_folder_destination )
+
+    fi 
+
+    env_string="${env_dir_mysql} ${virtual_host} ${actual_PWD} ${env_dir_db}"
+    run_docker_with_envs "$moodle_docker_file_to" "$env_string"
 
 
 }

@@ -13,3 +13,5 @@ services:
     #             --collation-server=utf8mb4_bin
     #             --skip-log-bin
     container_name: "$MYSQL_CONTAINER_NAME"  
+    networks:
+      - myNetwork

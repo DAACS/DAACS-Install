@@ -598,7 +598,9 @@ add_services_service_file(){
     echo "$service_entry" > $service_touch_file_dir
 
 }
-
+download_file(){
+    echo $(curl  -L -o "${1}" "${2}")
+}
 update_services_ids_in_service_file(){
     file_dir="$1"
     readarray -t arr < $file_dir
