@@ -552,7 +552,7 @@ run_docker_with_envs(){
     webserver_docker_file_to="${1}"
     envs_for_docker_process="${2}"
     should_recreate="${3}"
-    command_after="${4}"
+    command_after="${5}"
     service_name=""
     sould_recreate_command_args=""
     envs_for_docker_processed=""

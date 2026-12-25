@@ -33,7 +33,9 @@ moodle_instance_helper(){
     "NM") 
         create_new_moodle_instance 
     ;;
-
+    "UM") 
+        update_moodle_instance 
+    ;;
     *)
         echo "Invalid option"
     ;;
@@ -119,6 +121,44 @@ create_new_moodle_instance() {
 }
 
 
+update_moodle_instance() {
+
+    env_to_create=$(get_env_files_for_editing $instance_type $install_env_path $environment_type)
+    environment_type_defintion=$(get_env_type_definition "$environment_type")
+    instance_type_defintion=$(get_instance_type_definition "$instance_type")
+    root_dest="$install_root/new-env-setups"
+    absolute_dir="$root_dest/$install_folder_destination/$environment_type_defintion/$environment_type_defintion-"
+    mysql_service_name=$(ask_read_question_or_try_again "Enter mysql service: " false)
+    mysql_database_name=$(ask_read_question_or_try_again "Enter mysql database: " false)
+    # mysql_service_name=$(ask_for_docker_service_and_check "Enter name for mysql service : " )
+    moodle_service_name=$(ask_read_question_or_try_again "Enter name for moodle service : " false)
+
+     env_moodle_file="${absolute_dir}moodle"
+
+    virtual_host=$(get_environment_value_from_file_by_env_name "${env_moodle_file}" "VIRTUAL_HOST")
+    letsencrypt_host=""
+    actual_PWD="MOODLE_DIRECTORY=$base_path_folder_destination/$install_folder_destination"
+    
+    if [ $environment_type_defintion = "env-prod" ]; then
+        # letsencrypt_host_value=$(get_env_value $virtual_host)
+        # letsencrypt_host="LETSENCRYPT_HOST=$letsencrypt_host_value"
+        letsencrypt_host=$(get_environment_value_from_file_by_env_name "${env_moodle_file}" "LETSENCRYPT_HOST")
+
+    fi
+    
+    absolute_env_dir="$root_dest/$mysql_service_name/$environment_type_defintion/$environment_type_defintion-"
+    absolute_database_dir="$root_dest/$mysql_service_name/databases/$mysql_database_name/"
+    
+    env_dir_db="ENV_MYSQL_DB=$absolute_database_dir"
+    env_dir_mysql="ENV_MYSQL_DIR=$absolute_env_dir"
+    
+    docker_file=$(get_moodle_docker_filename "$environment_type_defintion")
+    moodle_docker_file_to=$(generate_docker_file_path "to" "$install_folder_destination" "$docker_file" "$install_env_path" "$instance_type_defintion" )
+
+    env_string="${env_dir_mysql} ${virtual_host} ${letsencrypt_host} ${actual_PWD} ${env_dir_db}"
+    run_docker_with_envs "$moodle_docker_file_to" "$env_string" true  "$moodle_service_name"
+
+}
 
 get_mysql_database(){
 
@@ -145,8 +185,6 @@ get_mysql_database(){
     #Creates database config file so we dont have to do this manually when we update
     write_mongo_config_file "$absolute_dir" "$database_instance_type_defintion" "$mongo_folder" "$mongo_database_directory" "$install_folder_destination"
 }
-
-    # MOODLE_SERVER_BUILD_FILE_NAME=$(get_moodel_build_file $environment_type)
 
 get_moodle_docker_filename(){
     return_file=""
